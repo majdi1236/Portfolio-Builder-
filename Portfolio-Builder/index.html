@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #ec4899;
+            --text-color: #1f2937;
+            --light-bg: #f9fafb;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .guide-btn {
+            background-color: var(--primary-color);
+            color: var(--white) !important;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .guide-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Section Héro */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: slideInDown 0.8s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: slideInUp 0.8s ease 0.2s both;
+        }
+
+        .cta-button {
+            background-color: var(--white);
+            color: var(--primary-color);
+            padding: 12px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section À propos */
+        .about {
+            padding: 60px 20px;
+            background-color: var(--white);
+        }
+
+        .about h2,
+        .projects h2,
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skills h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .skills ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-tag {
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 2px solid var(--primary-color);
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .skill-tag:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Section Projets */
+        .projects {
+            padding: 60px 20px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .project-details {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--light-bg);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .project-details.active {
+            display: block;
+        }
+
+        /* Section Contact */
+        .contact {
+            padding: 60px 20px;
+            background-color: var(--white);
+        }
+
+        .contact-form {
+            max-width: 700px;
+            margin: 2rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            padding: 12px;
+            border: 2px solid var(--light-bg);
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input,
+        .radio-item input {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+            color: var(--text-color);
+        }
+
+        .file-upload {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-upload-label {
+            display: block;
+            padding: 12px;
+            background-color: var(--light-bg);
+            border: 2px dashed var(--primary-color);
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .file-upload-label:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .form-info {
+            background-color: #e0e7ff;
+            padding: 1rem;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        code {
+            background-color: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+            font-size: 0.9em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about h2,
+            .projects h2,
+            .contact h2 {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group,
+            .radio-group {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Mon Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="guide.html" class="guide-btn">📖 Guide</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Section Héro -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Bienvenue sur mon Portfolio</h1>
+            <p>Développeur passionné par le web et les technologies modernes</p>
+            <button class="cta-button" onclick="scrollToProjects()">Voir mes projets</button>
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>À propos de moi</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Bonjour! Je suis un développeur web full-stack passionné par la création d'expériences numériques innovantes et user-friendly.</p>
+                    <p>Avec plusieurs années d'expérience, j'aime résoudre des problèmes complexes et créer des solutions élégantes.</p>
+                    <p>N'hésitez pas à explorer mes projets et à me contacter pour discuter de vos idées!</p>
+                </div>
+                <div class="skills">
+                    <h3>Compétences</h3>
+                    <ul>
+                        <li><span class="skill-tag">HTML5</span></li>
+                        <li><span class="skill-tag">CSS3</span></li>
+                        <li><span class="skill-tag">JavaScript</span></li>
+                        <li><span class="skill-tag">Responsive Design</span></li>
+                        <li><span class="skill-tag">Web Design</span></li>
+                        <li><span class="skill-tag">UX/UI</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Projets -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2>Mes Projets</h2>
+            <div class="projects-grid">
+                <div class="project-card" onclick="toggleDetails(this)">
+                    <h3>Projet 1 - Site Web Responsive</h3>
+                    <p>Un site web moderne créé avec HTML et CSS</p>
+                    <div class="project-details">
+                        <p><strong>Description:</strong> Ce projet démontre ma capacité à créer des designs responsifs et modernes qui s'adaptent à tous les appareils.</p>
+                        <p><strong>Technologies:</strong> HTML5, CSS3, JavaScript</p>
+                        <p><strong>Résultat:</strong> Site web performant et bien structuré</p>
+                    </div>
+                </div>
+                <div class="project-card" onclick="toggleDetails(this)">
+                    <h3>Projet 2 - Application Web Interactive</h3>
+                    <p>Une application avec JavaScript et interactivité avancée</p>
+                    <div class="project-details">
+                        <p><strong>Description:</strong> Application JavaScript avec une interface utilisateur intuitive et des fonctionnalités interactives.</p>
+                        <p><strong>Technologies:</strong> JavaScript, DOM, API REST</p>
+                        <p><strong>Résultat:</strong> Application dynamique et réactive</p>
+                    </div>
+                </div>
+                <div class="project-card" onclick="toggleDetails(this)">
+                    <h3>Projet 3 - Portfolio Personnel</h3>
+                    <p>Ce portfolio lui-même!</p>
+                    <div class="project-details">
+                        <p><strong>Description:</strong> Un portfolio moderne montrant mes compétences en développement web. Complètement responsive et animé.</p>
+                        <p><strong>Technologies:</strong> HTML5, CSS3, JavaScript</p>
+                        <p><strong>Résultat:</strong> Plateforme professionnelle pour présenter mes travaux</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Me Contacter</h2>
+            <form class="contact-form" id="contactForm">
+                <div class="form-info">
+                    ℹ️ Veuillez remplir le formulaire ci-dessous pour me contacter. Tous les champs marqués avec * sont obligatoires.
+                </div>
+
+                <!-- Informations Personnelles -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nom">Nom Complet *</label>
+                        <input type="text" id="nom" name="nom" placeholder="Jean Dupont" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="jean@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telephone">Téléphone</label>
+                        <input type="tel" id="telephone" name="telephone" placeholder="+33 6 12 34 56 78">
+                    </div>
+                    <div class="form-group">
+                        <label for="entreprise">Entreprise</label>
+                        <input type="text" id="entreprise" name="entreprise" placeholder="Nom de votre entreprise">
+                    </div>
+                </div>
+
+                <!-- Sujet et Message -->
+                <div class="form-group">
+                    <label for="sujet">Sujet du Message *</label>
+                    <input type="text" id="sujet" name="sujet" placeholder="Objet de votre demande" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type-message">Type de Message *</label>
+                    <select id="type-message" name="type-message" required>
+                        <option value="">-- Sélectionnez une option --</option>
+                        <option value="projet">Proposition de Projet</option>
+                        <option value="emploi">Offre d'Emploi</option>
+                        <option value="collaboration">Collaboration</option>
+                        <option value="question">Question</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" placeholder="Décrivez votre message en détail..." rows="6" required></textarea>
+                </div>
+
+                <!-- Budget (pour les propositions de projet) -->
+                <div class="form-group">
+                    <label for="budget">Budget Envisagé</label>
+                    <select id="budget" name="budget">
+                        <option value="">-- Pas de budget --</option>
+                        <option value="petit">Petit Budget (< 1000€)</option>
+                        <option value="moyen">Budget Moyen (1000€ - 5000€)</option>
+                        <option value="grand">Budget Grand (5000€ - 10000€)</option>
+                        <option value="tres-grand">Budget Très Grand (> 10000€)</option>
+                    </select>
+                </div>
+
+                <!-- Délai de Livraison -->
+                <div class="form-group">
+                    <label for="delai">Délai Envisagé</label>
+                    <select id="delai" name="delai">
+                        <option value="">-- Sélectionnez un délai --</option>
+                        <option value="urgent">Urgent (< 1 semaine)</option>
+                        <option value="court">Court Terme (1-2 semaines)</option>
+                        <option value="moyen">Moyen Terme (1-3 mois)</option>
+                        <option value="long">Long Terme (> 3 mois)</option>
+                    </select>
+                </div>
+
+                <!-- Intérêts / Projets Préférés -->
+                <div class="form-group">
+                    <label>Domaines d'Intérêt</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="web" name="domaines" value="web">
+                            <label for="web">Développement Web</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="mobile" name="domaines" value="mobile">
+                            <label for="mobile">Applications Mobile</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="design" name="domaines" value="design">
+                            <label for="design">Web Design</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="ux" name="domaines" value="ux">
+                            <label for="ux">UX/UI Design</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="seo" name="domaines" value="seo">
+                            <label for="seo">SEO</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="ecommerce" name="domaines" value="ecommerce">
+                            <label for="ecommerce">E-commerce</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Préférences de Communication -->
+                <div class="form-group">
+                    <label>Préférences de Communication *</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="email-pref" name="communication" value="email" required>
+                            <label for="email-pref">Email</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="tel-pref" name="communication" value="telephone">
+                            <label for="tel-pref">Téléphone</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="video-pref" name="communication" value="video">
+                            <label for="video-pref">Appel Vidéo</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ajouter un Fichier -->
+                <div class="form-group">
+                    <label for="fichier">Ajouter un Fichier (Brief, Cahier des charges, etc.)</label>
+                    <div class="file-upload">
+                        <input type="file" id="fichier" name="fichier" accept=".pdf,.doc,.docx,.zip,.jpg,.png">
+                        <label for="fichier" class="file-upload-label">
+                            📎 Cliquez pour ajouter un fichier (Max 10MB)
+                        </label>
+                        <div class="file-name" id="file-name"></div>
+                    </div>
+                </div>
+
+                <!-- Conditions et Consentement -->
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="conditions" name="conditions" required>
+                        <label for="conditions">J'accepte les conditions d'utilisation et la politique de confidentialité *</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter">Je souhaite recevoir les actualités et offres spéciales</label>
+                    </div>
+                </div>
+
+                <!-- Boutons -->
+                <div class="form-row" style="gap: 1rem;">
+                    <button type="submit" class="submit-btn">Envoyer le Message</button>
+                    <button type="reset" class="submit-btn" style="background-color: #8b5cf6;">Réinitialiser</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Mon Portfolio. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Fonction pour faire défiler vers les projets
+        function scrollToProjects() {
+            const projectsSection = document.getElementById('projects');
+            projectsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Fonction pour afficher/masquer les détails des projets
+        function toggleDetails(element) {
+            const details = element.querySelector('.project-details');
+            if (details) {
+                details.classList.toggle('active');
+            }
+        }
+
+        // Gestion du téléchargement de fichier
+        document.getElementById('fichier').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            const fileNameDiv = document.getElementById('file-name');
+            if (fileName) {
+                fileNameDiv.textContent = '✓ Fichier sélectionné: ' + fileName;
+                fileNameDiv.style.color = '#10b981';
+            } else {
+                fileNameDiv.textContent = '';
+            }
+        });
+
+        // Gestion du formulaire de contact
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Récupération des données
+                    const nom = document.getElementById('nom').value;
+                    const email = document.getElementById('email').value;
+                    const sujet = document.getElementById('sujet').value;
+                    const typeMessage = document.getElementById('type-message').value;
+                    
+                    // Domaines sélectionnés
+                    const domaines = Array.from(document.querySelectorAll('input[name="domaines"]:checked'))
+                        .map(cb => cb.value)
+                        .join(', ') || 'Aucun';
+                    
+                    // Communication préférée
+                    const communication = document.querySelector('input[name="communication"]:checked').value;
+                    
+                    // Message de confirmation détaillé
+                    let confirmationMessage = `Merci ${nom}!\n\n`;
+                    confirmationMessage += `Votre message a été envoyé avec succès!\n\n`;
+                    confirmationMessage += `Détails du formulaire:\n`;
+                    confirmationMessage += `- Email: ${email}\n`;
+                    confirmationMessage += `- Sujet: ${sujet}\n`;
+                    confirmationMessage += `- Type: ${typeMessage}\n`;
+                    confirmationMessage += `- Domaines: ${domaines}\n`;
+                    confirmationMessage += `- Préférence de communication: ${communication}\n\n`;
+                    confirmationMessage += `Nous vous répondrons très prochainement!`;
+                    
+                    alert(confirmationMessage);
+                    
+                    // Réinitialiser le formulaire
+                    this.reset();
+                    document.getElementById('file-name').textContent = '';
+                });
+            }
+        });
+
+        // Navigation active au scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 200) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(currentSection)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Animation des éléments à leur apparition
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.project-card');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

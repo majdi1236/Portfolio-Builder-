@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide d'Utilisation | Mon Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #ec4899;
+            --text-color: #1f2937;
+            --light-bg: #f9fafb;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Guide Section */
+        .guide-section {
+            padding: 60px 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .guide-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .guide-content {
+            max-width: 900px;
+            margin: 2rem auto;
+        }
+
+        .guide-item {
+            background-color: var(--white);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            animation: slideUp 0.6s ease;
+        }
+
+        .guide-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .guide-item h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .guide-item h3 {
+            color: var(--secondary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        /* Listes non ordonnées */
+        .guide-item ul {
+            list-style-position: inside;
+            margin-top: 1rem;
+            margin-left: 1rem;
+        }
+
+        .guide-item ul li {
+            margin-bottom: 0.7rem;
+            line-height: 1.8;
+        }
+
+        /* Listes ordonnées */
+        .guide-item ol {
+            list-style-position: inside;
+            margin-top: 1rem;
+            margin-left: 1rem;
+        }
+
+        .guide-item ol li {
+            margin-bottom: 0.8rem;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .guide-item ol li strong {
+            color: var(--primary-color);
+        }
+
+        /* Sous-listes */
+        .guide-item ul ul,
+        .guide-item ol ul {
+            margin-top: 0.5rem;
+            margin-left: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .guide-item ul ul li,
+        .guide-item ol ul li {
+            margin-bottom: 0.5rem;
+            font-weight: normal;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(249, 115, 22, 0.1));
+            border-left: 4px solid #ef4444;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(34, 197, 94, 0.1));
+            border-left: 4px solid #10b981;
+        }
+
+        .back-button {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--light-bg);
+        }
+
+        .back-button a {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: var(--transition);
+            display: inline-block;
+            box-shadow: var(--shadow);
+        }
+
+        .back-button a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Table des matières */
+        .table-of-contents {
+            background-color: #f0f4ff;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .table-of-contents h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .table-of-contents ol {
+            margin-left: 1.5rem;
+        }
+
+        .table-of-contents a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .table-of-contents a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .guide-section h1 {
+                font-size: 2rem;
+            }
+
+            .guide-item {
+                padding: 1.5rem;
+            }
+
+            .guide-item h2 {
+                font-size: 1.3rem;
+            }
+
+            .guide-item h3 {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .guide-section h1 {
+                font-size: 1.5rem;
+            }
+
+            .guide-item h2 {
+                font-size: 1.2rem;
+            }
+
+            .guide-item h3 {
+                font-size: 1rem;
+            }
+
+            .guide-item ul,
+            .guide-item ol {
+                margin-left: 0.5rem;
+                padding-left: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Mon Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="index.html">← Retour au Portfolio</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Section Guide -->
+    <section class="guide-section">
+        <div class="container">
+            <h1>📖 Guide d'Utilisation Complet de votre Portfolio</h1>
+            
+            <!-- Table des matières -->
+            <div class="guide-content">
+                <div class="table-of-contents">
+                    <h3>📑 Table des Matières</h3>
+                    <ol>
+                        <li><a href="#bienvenue">Bienvenue</a></li>
+                        <li><a href="#navigation">Guide de Navigation</a></li>
+                        <li><a href="#sections">Les Différentes Sections</a></li>
+                        <li><a href="#formulaire">Utiliser le Formulaire de Contact</a></li>
+                        <li><a href="#personnalisation">Personnaliser votre Portfolio</a></li>
+                        <li><a href="#deploiement">Déployer votre Portfolio</a></li>
+                        <li><a href="#conseils">Conseils Pratiques</a></li>
+                        <li><a href="#ressources">Ressources Supplémentaires</a></li>
+                    </ol>
+                </div>
+
+                <!-- Section 1: Bienvenue -->
+                <div class="guide-item" id="bienvenue">
+                    <h2>🚀 Bienvenue sur votre Portfolio</h2>
+                    <p>Ce guide complet vous aidera à comprendre, utiliser et personnaliser votre portfolio en ligne. Suivez les étapes dans l'ordre pour une meilleure compréhension.</p>
+                    <h3>Qu'est-ce qu'un Portfolio en Ligne?</h3>
+                    <p>Un portfolio en ligne est une plateforme web professionnelle qui vous permet de:</p>
+                    <ul>
+                        <li>Présenter vos compétences et expériences</li>
+                        <li>Montrer vos projets réalisés</li>
+                        <li>Établir votre crédibilité professionnelle</li>
+                        <li>Attirer des clients ou employeurs potentiels</li>
+                        <li>Maintenir une présence numérique</li>
+                    </ul>
+                </div>
+
+                <!-- Section 2: Navigation -->
+                <div class="guide-item" id="navigation">
+                    <h2>🧭 Guide de Navigation</h2>
+                    <h3>Comment naviguer dans le site?</h3>
+                    <p>Suivez ces étapes pour naviguer facilement dans votre portfolio:</p>
+                    <ol>
+                        <li><strong>Utilisez la barre de navigation</strong> en haut de la page pour accéder aux différentes sections</li>
+                        <li><strong>Cliquez sur "Accueil"</strong> pour revenir à la page d'accueil à tout moment</li>
+                        <li><strong>Explorez "À propos"</strong> pour voir votre biographie et compétences</li>
+                        <li><strong>Consultez "Projets"</strong> en cliquant sur les cartes pour voir les détails</li>
+                        <li><strong>Remplissez "Contact"</strong> pour que les visiteurs puissent vous contacter</li>
+                        <li><strong>Lisez le "Guide"</strong> pour obtenir de l'aide supplémentaire</li>
+                        <li><strong>Défilez vers le bas</strong> pour atteindre le footer avec les informations légales</li>
+                    </ol>
+                    <h3>Navigation par Clavier</h3>
+                    <ul>
+                        <li>Utilisez la touche <strong>Tab</strong> pour naviguer entre les éléments</li>
+                        <li>Appuyez sur <strong>Entrée</strong> pour activer les boutons</li>
+                        <li>Utilisez <strong>Ctrl + F</strong> pour rechercher du contenu sur la page</li>
+                    </ul>
+                </div>
+
+                <!-- Section 3: Les Sections -->
+                <div class="guide-item" id="sections">
+                    <h2>📚 Les Différentes Sections de votre Portfolio</h2>
+                    <h3>Comprendre chaque section</h3>
+                    <ol>
+                        <li>
+                            <strong>Section Accueil (Hero)</strong>
+                            <ul>
+                                <li>C'est la première impression que les visiteurs auront</li>
+                                <li>Contient un titre accrocheur et une description</li>
+                                <li>Dispose d'un bouton "Voir mes projets" pour naviguer</li>
+                                <li>Utilise un dégradé de couleurs attrayant</li>
+                                <li>Inclut des animations fluides au chargement</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Section À propos</strong>
+                            <ul>
+                                <li>Présentez votre parcours professionnel</li>
+                                <li>Décrivez votre passion et vos motivations</li>
+                                <li>Listez vos compétences principales</li>
+                                <li>Utilisez des badges de compétences colorés</li>
+                                <li>Créez une connexion humaine avec les visiteurs</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Section Projets</strong>
+                            <ul>
+                                <li>Mettez en avant vos meilleurs travaux</li>
+                                <li>Cliquez sur les cartes pour voir les détails</li>
+                                <li>Incluez la description et les technologies utilisées</li>
+                                <li>Ordonnez les projets par importance</li>
+                                <li>Ajoutez des liens vers les projets en ligne si possible</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Section Contact</strong>
+                            <ul>
+                                <li>Permettez aux visiteurs de vous contacter facilement</li>
+                                <li>Remplissez tous les champs requis (marqués avec *)</li>
+                                <li>Utilisez le formulaire complet avec options variées</li>
+                                <li>Recevez les messages de vos visiteurs</li>
+                                <li>Répondez rapidement pour établir des relations</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Section 4: Formulaire -->
+                <div class="guide-item" id="formulaire">
+                    <h2>✉️ Utiliser le Formulaire de Contact Complet</h2>
+                    <h3>Étapes pour envoyer un message via le formulaire</h3>
+                    <ol>
+                        <li>
+                            <strong>Remplissez les informations personnelles</strong>
+                            <ul>
+                                <li>Entrez votre nom complet (obligatoire)</li>
+                                <li>Fournissez votre adresse email (obligatoire)</li>
+                                <li>Ajoutez votre numéro de téléphone (optionnel)</li>
+                                <li>Mentionnez votre entreprise (optionnel)</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Sélectionnez le type de message</strong>
+                            <ul>
+                                <li>Proposition de Projet</li>
+                                <li>Offre d'Emploi</li>
+                                <li>Collaboration</li>
+                                <li>Question</li>
+                                <li>Feedback</li>
+                                <li>Autre</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Écrivez votre message</strong>
+                            <ul>
+                                <li>Rédigez un sujet clair et concis</li>
+                                <li>Développez votre message dans le champ textarea</li>
+                                <li>Soyez précis et professionnel</li>
+                                <li>Mentionnez vos attentes</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Fournissez les détails du projet (si applicable)</strong>
+                            <ul>
+                                <li>Sélectionnez votre budget envisagé</li>
+                                <li>Choisissez votre délai de livraison préféré</li>
+                                <li>Sélectionnez les domaines d'intérêt</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Choisissez vos préférences</strong>
+                            <ul>
+                                <li>Sélectionnez votre mode de communication préféré</li>
+                                <li>Acceptez les conditions d'utilisation</li>
+                                <li>Optez pour la newsletter si vous le souhaitez</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Ajoutez des fichiers (optionnel)</strong>
+                            <ul>
+                                <li>Joignez un brief ou cahier des charges</li>
+                                <li>Téléchargez des images ou documents</li>
+                                <li>Envoyez jusqu'à 10MB de données</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Envoyer le formulaire</strong>
+                            <ul>
+                                <li>Vérifiez que tous les champs requis sont remplis</li>
+                                <li>Cliquez sur "Envoyer le Message"</li>
+                                <li>Attendez la confirmation</li>
+                                <li>Vous recevrez une notification par email</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Section 5: Personnalisation -->
+                <div class="guide-item" id="personnalisation">
+                    <h2>🎨 Personnaliser votre Portfolio</h2>
+                    <h3>Comment modifier le contenu?</h3>
+                    <ol>
+                        <li>
+                            <strong>Modifier le titre et le logo</strong>
+                            <ul>
+                                <li>Ouvrez le fichier HTML dans un éditeur de texte</li>
+                                <li>Cherchez "&lt;div class="logo"&gt;"</li>
+                                <li>Remplacez "Mon Portfolio" par votre nom</li>
+                                <li>Enregistrez les modifications</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Personnaliser la section À propos</strong>
+                            <ul>
+                                <li>Modifiez le texte de présentation</li>
+                                <li>Remplacez les compétences listées</li>
+                                <li>Ajoutez votre photo ou avatar</li>
+                                <li>Écrivez votre propre biographie</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Ajouter vos projets</strong>
+                            <ul>
+                                <li>Copiez la structure d'une carte de projet</li>
+                                <li>Remplacez le titre et la description</li>
+                                <li>Ajoutez les technologies utilisées</li>
+                                <li>Incluez des liens vers vos projets</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Changer les couleurs</strong>
+                            <ul>
+                                <li>Trouvez la section CSS ":root"</li>
+                                <li>Modifiez les variables de couleurs</li>
+                                <li>Par exemple: --primary-color: #6366f1</li>
+                                <li>Testez les nouveaux changements</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Ajouter une image de profil</strong>
+                            <ul>
+                                <li>Trouvez la section "À propos"</li>
+                                <li>Ajoutez une balise &lt;img&gt;</li>
+                                <li>Spécifiez le chemin de l'image</li>
+                                <li>Stylisez-la avec du CSS</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Section 6: Déploiement -->
+                <div class="guide-item" id="deploiement">
+                    <h2>🌐 Déployer votre Portfolio en Ligne</h2>
+                    <h3>Options de déploiement</h3>
+                    <ol>
+                        <li>
+                            <strong>Utiliser GitHub Pages (Gratuit)</strong>
+                            <ul>
+                                <li>Créez un compte GitHub</li>
+                                <li>Créez un nouveau repository</li>
+                                <li>Téléchargez vos fichiers HTML, CSS, JS</li>
+                                <li>Activez GitHub Pages dans les paramètres</li>
+                                <li>Accédez à votre site via https://username.github.io</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Hébergement Web Traditionnel</strong>
+                            <ul>
+                                <li>Choisissez un hébergeur (OVH, 1&1, GoDaddy, etc.)</li>
+                                <li>Achetez un nom de domaine</li>
+                                <li>Connectez-vous via FTP</li>
+                                <li>Téléchargez vos fichiers</li>
+                                <li>Configurez le DNS</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Services de Déploiement Modernes</strong>
+                            <ul>
+                                <li>Netlify - Déploiement automatique depuis Git</li>
+                                <li>Vercel - Optimisé pour les sites statiques</li>
+                                <li>Firebase Hosting - Service Google</li>
+                                <li>AWS S3 - Solution Amazon</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Vérification avant le déploiement</strong>
+                            <ul>
+                                <li>Testez tous les liens</li>
+                                <li>Vérifiez sur différents navigateurs</li>
+                                <li>Testez sur appareils mobiles</li>
+                                <li>Vérifiez la vitesse de chargement</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Section 7: Conseils Pratiques -->
+                <div class="guide-item success-box" id="conseils">
+                    <h2>💡 Conseils Pratiques pour Réussir</h2>
+                    <h3>Bonnes pratiques à suivre</h3>
+                    <ol>
+                        <li>
+                            <strong>Mettez à jour régulièrement votre portfolio</strong>
+                            <ul>
+                                <li>Ajoutez de nouveaux projets tous les mois</li>
+                                <li>Mettez à jour vos compétences</li>
+                                <li>Supprimez les projets anciens ou peu pertinents</li>
+                                <li>Gardez votre portfolio pertinent et actuel</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Optimisez vos images</strong>
+                            <ul>
+                                <li>Utilisez des images de haute qualité</li>
+                                <li>Compressez-les pour une meilleure vitesse</li>
+                                <li>Utilisez des formats modernes (WebP, PNG, JPG)</li>
+                                <li>Fournissez du texte alternatif (alt)</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Améliorez le SEO de votre site</strong>
+                            <ul>
+                                <li>Utilisez des titres descriptifs</li>
+                                <li>Ajoutez des balises META pertinentes</li>
+                                <li>Utilisez des mots-clés naturellement</li>
+                                <li>Créez des contenus de qualité</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Soyez professionnel et personnel</strong>
+                            <ul>
+                                <li>Maintenez un ton professionnel</li>
+                                <li>Laissez transparaître votre personnalité</li>
+                                <li>Utilisez des photos professionnelles</li>
+                                <li>Écrivez sans fautes d'orthographe</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Facilitez le contact</strong>
+                            <ul>
+                                <li>Assurez-vous que le formulaire fonctionne</li>
+                                <li>Incluez plusieurs moyens de contact</li>
+                                <li>Répondez rapidement aux messages</li>
+                                <li>Montrez les délais de réponse attendus</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Testez sur tous les appareils</strong>
+                            <ul>
+                                <li>Testez sur ordinateur de bureau</li>
+                                <li>Testez sur tablette</li>
+                                <li>Testez sur téléphone mobile</li>
+                                <li>Vérifiez les différents navigateurs</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Section 8: Ressources -->
+                <div class="guide-item" id="ressources">
+                    <h2>📚 Ressources Supplémentaires</h2>
+                    <h3>Outils et ressources recommandés</h3>
+                    <ol>
+                        <li>
+                            <strong>Apprentissage du Web</strong>
+                            <ul>
+                                <li><a href="https://www.w3schools.com/" target="_blank">W3Schools</a> - Tutoriels HTML, CSS, JavaScript</li>
+                                <li><a href="https://developer.mozilla.org/" target="_blank">MDN Web Docs</a> - Documentation officielle</li>
+                                <li><a href="https://www.codecademy.com/" target="_blank">Codecademy</a> - Cours interactifs</li>
+                                <li><a href="https://www.udemy.com/" target="_blank">Udemy</a> - Cours vidéo</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Éditeurs de Code</strong>
+                            <ul>
+                                <li><a href="https://code.visualstudio.com/" target="_blank">VS Code</a> - Très populaire et gratuit</li>
+                                <li><a href="https://www.sublimetext.com/" target="_blank">Sublime Text</a> - Léger et rapide</li>
+                                <li><a href="https://www.jetbrains.com/webstorm/" target="_blank">WebStorm</a> - Complet mais payant</li>
+                                <li><a href="https://atom.io/" target="_blank">Atom</a> - Gratuit et personnalisable</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Design et Inspiration</strong>
+                            <ul>
+                                <li><a href="https://dribbble.com/" target="_blank">Dribbble</a> - Portfolio de designers</li>
+                                <li><a href="https://www.behance.net/" target="_blank">Behance</a> - Projets créatifs</li>
+                                <li><a href="https://www.awwwards.com/" target="_blank">Awwwards</a> - Sites web exceptionnels</li>
+                                <li><a href="https://www.pinterest.com/" target="_blank">Pinterest</a> - Inspiration visuelle</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Outils de Productivité</strong>
+                            <ul>
+                                <li><a href="https://git-scm.com/" target="_blank">Git</a> - Gestion de versions</li>
+                                <li><a href="https://github.com/" target="_blank">GitHub</a> - Hébergement de code</li>
+                                <li><a href="https://www.figma.com/" target="_blank">Figma</a> - Design collaboratif</li>
+                                <li><a href="https://www.canva.com/" target="_blank">Canva</a> - Créateur graphique</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Optimisation et Performance</strong>
+                            <ul>
+                                <li><a href="https://developers.google.com/speed/pagespeed/insights" target="_blank">Google PageSpeed</a> - Analyser la performance</li>
+                                <li><a href="https://gtmetrix.com/" target="_blank">GTmetrix</a> - Test de vitesse</li>
+                                <li><a href="https://www.tinypng.com/" target="_blank">TinyPNG</a> - Compresser les images</li>
+                                <li><a href="https://www.webpagetest.org/" target="_blank">WebPageTest</a> - Test détaillé</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Message Final -->
+                <div class="guide-item info-box">
+                    <h2>✨ Conclusion</h2>
+                    <p><strong>Vous avez maintenant toutes les clés en main pour créer, gérer et optimiser votre portfolio!</strong></p>
+                    <p>Rappelez-vous que votre portfolio est une représentation de vous-même. Prenez le temps de le personnaliser, de le mettre à jour régulièrement et de recevoir les retours de vos visiteurs. C'est un investissement dans votre carrière professionnelle!</p>
+                    <p><strong>Bonne chance et à bientôt sur votre portfolio! 🚀</strong></p>
+                </div>
+
+                <div class="back-button">
+                    <a href="index.html">← Retour au Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Mon Portfolio. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
